@@ -86,7 +86,7 @@ add('H',[['battle','The Final Battle','1:03','아무리 때려도 꿈쩍 않는 
 add('G',[['cave','동굴 탐험','벽을 파고 들어가서 동료를 찾습니다.'],['dive','지하 던전','아래로 뛰어내리는 게임입니다. 층마다 몬스터와 보스가 나옵니다.'],['meteor','운석 깨기','운석을 깨서 광물을 캐고, 그걸 팔아 도구를 키웁니다.'],['sea','힐링 피아노 게임','피아노 연주를 들으면서 쉬는 게임입니다. 박수를 치거나 앙코르를 보낼 수 있습니다.'],['planet','행성 X에서 100일','개발을 총괄한 생존 게임입니다. 평균 플레이 시간이 20분으로 같은 장르에서 상위 24%입니다.']],([n,t,d])=>`<figure>${n=='planet'?`<img src="m/planet.jpg" alt="모닥불 앞에서 괴물을 만난 캐릭터들" loading="lazy">`:vid(n,t)}<figcaption><h3>${t}</h3><p class="sm">${d}</p></figcaption></figure>`);
 const D=$('D'),V=$('V');$('H').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;V.poster=`m/${b.dataset.f}.jpg`;V.src=`m/${b.dataset.f}_full.mp4`;D.showModal();V.play().catch(()=>{})});$('X').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};D.onclose=()=>{V.pause();V.removeAttribute('src');V.load()};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const see=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(()=>{v.controls=true});else v.pause()}),{threshold:.25});
+const see=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(x=>{if(x.name==='NotAllowedError')v.controls=true});else v.pause()}),{threshold:.25});
 document.querySelectorAll('.sh video,.gm video').forEach(v=>{if(still){v.controls=true;return}see.observe(v);const t=()=>{if(v.paused){delete v.dataset.off;v.play().catch(()=>{})}else{v.dataset.off=1;v.pause()}};v.onclick=t;v.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});
 
 }</script><script src="m/game.js" defer></script></body></html>
